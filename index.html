@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قد إيه تعرفني</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+    <div id="hero-bg" class="hero-bg" aria-hidden="true"></div>
+    <div class="bg-overlay" aria-hidden="true"></div>
+
+    <header class="top-bar">
+        <button type="button" id="menu-toggle-btn" class="menu-btn" aria-label="فتح القائمة" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <span class="brand-title">قد إيه تعرفني</span>
+        <span class="top-spacer"></span>
+    </header>
+
+    <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+    <aside id="side-drawer" class="side-drawer" aria-hidden="true">
+        <div class="drawer-header">
+            <h3>القائمة</h3>
+            <button type="button" id="close-drawer-btn" class="close-btn" aria-label="إغلاق القائمة">✕</button>
+        </div>
+
+        <div class="drawer-section">
+            <span class="drawer-label">اختيار المظهر</span>
+            <div class="theme-switch-group">
+                <button type="button" id="theme-dark-btn" class="theme-choice active">مظهر داكن</button>
+                <button type="button" id="theme-light-btn" class="theme-choice">مظهر فاتح</button>
+            </div>
+        </div>
+
+        <nav class="drawer-nav">
+            <button type="button" id="nav-home-btn" class="drawer-item">الواجهة الرئيسية</button>
+            <button type="button" id="nav-create-btn" class="drawer-item">ابدأ تحديك الخاص</button>
+            <button type="button" id="nav-participants-btn" class="drawer-item">مين دخل ودرجته كام</button>
+        </nav>
+
+        <div class="drawer-section founders-box">
+            <span class="drawer-label">مؤسسو الموقع</span>
+            <ul class="founders-list">
+                <li>إسلام محمد</li>
+                <li>أحمد عبدالوهاب</li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="page-wrapper">
+        <section id="welcome-screen" class="card welcome-card">
+            <span class="badge">أهلاً بك في قد إيه تعرفني</span>
+            <h1 class="welcome-title">قد إيه تعرفني؟</h1>
+            <p id="welcome-rotator" class="welcome-message">
+                أهلاً بيك يا صاحبي! اختار إنت بتحب إيه الأول، ابعت اللينك لصحابك، وشوف مين عارفك بجد.
+            </p>
+            <p class="welcome-sub">
+                اختار إجاباتك في 10 أسئلة، ابعت اللينك لصحابك يختبروا نفسهم، وتابع من خانة "مين دخل ودرجته كام" كل واحد دخل وجاب كام.
+            </p>
+
+            <div class="welcome-actions">
+                <button type="button" id="go-create-btn" class="btn btn-primary">ابدأ واختار أنا بحب إيه</button>
+                <button type="button" id="go-participants-btn" class="btn btn-soft">مين دخل ودرجته كام</button>
+            </div>
+        </section>
+
+        <section id="create-screen" class="card hidden">
+            <h2>ابدأ تحديك الخاص</h2>
+            <p class="hint">اكتب اسمك وجاوب على الـ 10 أسئلة عشان نعملك لينك تبعته لصحابك.</p>
+
+            <label for="creator-name-input">اسمك</label>
+            <input type="text" id="creator-name-input" placeholder="اكتب اسمك هنا...">
+
+            <button type="button" id="start-create-btn" class="btn btn-primary">اختار أنا بحب إيه الأول</button>
+            <button type="button" class="btn btn-ghost mt-10 back-welcome-btn">رجوع للرئيسية</button>
+        </section>
+
+        <section id="quiz-screen" class="card hidden">
+            <div class="quiz-topbar">
+                <span id="mode-pill" class="pill">تحديد اختياراتك</span>
+                <span id="progress-text" class="progress-text">سؤال 1 من 10</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <h2 id="question-title" class="question-title">نص السؤال</h2>
+            <div id="options-list" class="options-list"></div>
+
+            <div class="quiz-actions">
+                <button type="button" id="next-question-btn" class="btn btn-primary" disabled>السؤال التالي</button>
+            </div>
+        </section>
+
+        <section id="share-link-screen" class="card hidden">
+            <span class="badge">تم تجهيز التحدي</span>
+            <h2>لينك التحدي بتاعك جاهز</h2>
+            <p class="hint">انسخ اللينك أو ابعته لصحابك، وتابع مين دخل ودرجته كام.</p>
+
+            <div class="link-box">
+                <input type="text" id="challenge-link-input" readonly>
+                <button type="button" id="copy-link-btn" class="btn btn-soft">نسخ اللينك</button>
+            </div>
+
+            <div class="action-stack">
+                <button type="button" id="send-link-wa-btn" class="btn btn-primary">مشاركة اللينك على واتساب</button>
+                <button type="button" id="open-participants-from-share" class="btn btn-soft">مين دخل ودرجته كام</button>
+                <button type="button" id="new-challenge-btn" class="btn btn-ghost">عمل تحدي جديد</button>
+            </div>
+        </section>
+
+        <section id="friend-intro-screen" class="card hidden">
+            <span class="badge">دعوة تحدي</span>
+            <h2 id="friend-welcome-title">اختبار</h2>
+            <p id="friend-welcome-desc" class="hint">اكتب اسمك وابدأ جاوب على الـ 10 أسئلة.</p>
+            <label for="friend-name-input">اسمك</label>
+            <input type="text" id="friend-name-input" placeholder="اكتب اسمك هنا...">
+            <button type="button" id="start-friend-quiz-btn" class="btn btn-primary">ابدأ الاختبار</button>
+        </section>
+
+        <section id="friend-result-screen" class="card hidden">
+            <span class="badge">نتيجتك</span>
+            <h2 id="friend-result-title">النتيجة</h2>
+            <p id="friend-result-msg" class="hint"></p>
+
+            <div class="score-banner">
+                <span id="friend-score-text">0 / 10</span>
+            </div>
+
+            <div id="friend-review-list" class="review-list"></div>
+
+            <div class="action-stack">
+                <button type="button" id="make-my-own-btn" class="btn btn-primary">اختار أنا بحب إيه واعمل لينك ليا</button>
+                <button type="button" id="send-result-wa-btn" class="btn btn-soft">إرسال نتيجتي على واتساب (اختياري)</button>
+                <button type="button" class="btn btn-ghost back-welcome-btn">الواجهة الرئيسية</button>
+            </div>
+        </section>
+
+        <section id="participants-screen" class="card hidden">
+            <div class="participants-head">
+                <div>
+                    <span class="badge">سجل المتحدين</span>
+                    <h2 id="participants-title">مين دخل ودرجته كام</h2>
+                </div>
+                <button type="button" id="refresh-participants-btn" class="btn btn-soft small-btn">تحديث</button>
+            </div>
+
+            <p id="participants-subtitle" class="hint"></p>
+
+            <div id="participants-list" class="participants-list"></div>
+
+            <div class="action-stack mt-16">
+                <button type="button" id="create-from-participants-btn" class="btn btn-primary">اعمل تحدي جديد</button>
+                <button type="button" class="btn btn-ghost back-welcome-btn">رجوع للرئيسية</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
